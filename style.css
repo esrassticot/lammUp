@@ -1,0 +1,512 @@
+body {
+            background-color: #FBF8F3; /* Warm Soft Sand background */
+            color: #1b4332; 
+            font-family: 'Patrick Hand SC', cursive;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden; 
+            position: relative;
+        }
+
+        /* NAVBAR STRUCTURING */
+        .navbar {
+            width: 100%;
+            background-color: #FFFFFF; /* Pure white isolation container */
+            border-bottom: 1px solid rgba(27, 67, 50, 0.08); /* Soft organic dividing line */
+            display: flex;
+            justify-content: center; /* Centers the alignment wrapper */
+            align-items: center;
+            padding: 15px 0;
+            box-sizing: border-box;
+            z-index: 10;
+        }
+
+        /* Internal alignment wrapper to keep everything neat inside the white navbar */
+        .nav-container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+       
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        /* Controls the exact size and scaling of your image logo */
+        .logo-img {
+            height: 150px; /* Adjust this number to make your logo bigger or smaller! */
+            width: auto;  /* Ensures your logo proportions stay perfect without stretching */
+            display: block;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-link {
+            text-decoration: none;
+            color: #1b4332;
+            font-size: 1.1rem;
+            font-weight: 700;
+            opacity: 0.6;
+        }
+
+        .lang-link:hover, .active-lang {
+            opacity: 1;
+            color: #ff914d;
+        }
+
+        /* Auth Buttons */
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-login {
+            background: none;
+            border: 2px solid #1b4332;
+            color: #1b4332;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-family: 'Patrick Hand SC', cursive;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .btn-signup {
+            background-color: #1b4332;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-family: 'Patrick Hand SC', cursive;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        
+        .hero-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 70vh;
+            padding: 20px;
+            max-width: 800px;
+        }
+
+        .tagline {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+      
+        .search-box {
+            display: flex;
+            background: #f4efe9;
+           padding: 8px 12px;
+            border-radius: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 750px; /* Made slightly wider to fit both inputs comfortably */
+            margin-bottom: 40px;
+            box-sizing: border-box;
+            gap: 10px;
+        }
+
+        .search-input {
+            flex: 1.2;
+            border: none;
+            background: none;
+            padding: 10px 20px;
+            font-family: 'Patrick Hand SC', cursive;
+            font-size: 1.3rem;
+            color: #1b4332;
+            outline: none;
+            width: 100%;
+        }
+        .search-divider {
+            width: 2px;
+            height: 30px;
+            background-color: #1b4332;
+            opacity: 0.15;
+            margin: 0 10px;
+        }
+
+        /* LOCATION ZONE */
+        .location-wrapper {
+            display: flex;
+            align-items: center;
+            flex: 0.8; /* Slightly smaller input area for city name */
+            width: 100%;
+        }
+        .location-suggestions {
+            position: absolute;
+            top: 110%; /* Positions it directly below the search box */
+            left: 0;
+            width: 100%;
+            background-color: #FFFFFF;
+            border: 2px solid #1b4332;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            z-index: 100;
+            display: none; /* Kept hidden by default until the user clicks */
+            overflow: hidden;
+            text-align: left;
+        }
+
+        /* INDIVIDUAL SUGGESTION ITEMS */
+        .suggestion-item {
+            padding: 12px 15px;
+            font-size: 1.2rem;
+            color: #1b4332;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .suggestion-item:hover {
+            background-color: #f4efe9; /* Matches your warm input background */
+            color: #ff914d; /* Highlights text with your accent orange */
+        }
+
+        .location-icon {
+            font-size: 1.2rem;
+            margin-left: 5px;
+            opacity: 0.7;
+        }
+
+        .location-input {
+            padding-left: 8px; /* Snugs it closer to the map pin icon */
+        }
+
+        .search-input::placeholder {
+            color: #1b4332;
+            opacity: 0.5;
+        }
+        
+
+        .btn-search {
+            background-color: #ff914d;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Patrick Hand SC', cursive;
+        }
+
+        .btn-host {
+            background-color: transparent;
+            color: #ff914d;
+            border: 2px solid #ff914d;
+            padding: 10px 25px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Patrick Hand SC', cursive;
+            transition: all 0.3s;
+        }
+
+        .btn-host:hover {
+            background-color: #ff914d;
+            color: white;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: 20px;
+        }
+
+       /* THE POLAROID FRAME */
+        .polaroid {
+            background: #ffffff;
+            /* Increased padding slightly to keep the frame proportional */
+            padding: 15px 15px 28px 15px; 
+            box-sizing: border-box;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-radius: 2px;
+            position: absolute; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 2;
+        }
+
+  
+        .polaroid img {
+            width: 220px;  /* Bumped up from 160px */
+            height: 220px; /* Bumped up from 160px */
+            object-fit: cover;
+        }
+        .polaroid .caption {
+            font-size: 1.1rem;
+            color: #1b4332;
+            margin-top: 8px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .polaroid::before{
+            content:"";
+            position:absolute;
+            top:-10px;
+            left:50%;
+            transform:
+              translateX(-50%)
+              rotate(-3deg);
+            width:90px;
+            height:24px;
+            background:
+             rgba(255,249,200,.82);
+            border-radius:3px;
+            opacity:.95;
+        }
+        /* Hover Effect */
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.1);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            z-index: 20;
+        }
+
+        /* Pinning them specifically to the blank spaces on the sides */
+        .photo-left-1 {
+            left: 3%;
+            top: 15%;
+            transform: rotate(-8deg);
+        }
+
+        .photo-left-2 {
+            left: 6%;
+            top: 32%;
+            transform: rotate(6deg);
+        }
+
+        .photo-right-1 {
+            right: 3%;
+            top: 38%;
+            transform: rotate(-8deg);
+        }
+
+        .photo-right-2 {
+            right: 3%;
+            top: 15%;
+            transform: rotate(5deg);
+        }
+        .photo-left-1::before {
+            transform: translateX(-50%) rotate(-7deg);
+        }
+        .photo-left-2::before {
+            transform: translateX(-50%) rotate(6deg);
+        }
+        .photo-right-1::before {
+            transform: translateX(-50%) rotate(-4deg);
+        }
+        .photo-right-2::before {
+            transform: translateX(-50%) rotate(-6deg);
+        }
+
+        
+        
+        /* Hide side polaroids on tiny mobile phones so it doesn't break */
+        @media (max-width: 900px) {
+            .polaroid {
+                display: none;
+            }
+        }
+        .concept-desc {
+            font-size: 1.4rem;
+            max-width: 550px;
+            line-height: 1.4;
+            margin-top: 30px;
+            opacity: 0.85;
+            color: #1b4332;
+        }
+        
+        .live-section {
+            width: 100%;
+            max-width: 1000px;
+            padding: 0 20px;
+            box-sizing: border-box;
+            z-index: 5;
+            margin-top: 80px;
+            margin-bottom: 80px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 35px;
+            width: 100%;
+        }
+
+        /* Polaroid Cards inside the Grid */
+        .event-card {
+            background: #ffffff;
+            padding: 15px 15px 22px 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            border-radius: 2px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .event-details {
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .event-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 0 8px 0;
+        }
+
+        .event-meta {
+            font-size: 1.1rem;
+            opacity: 0.75;
+            margin: 0 0 5px 0;
+        }
+
+        .btn-join {
+            background-color: #ff914d;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            font-family: 'Patrick Hand SC', cursive;
+            font-size: 1.1rem;
+            border-radius: 20px;
+            margin-top: 10px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Subtle organic rotations for the grid feed cards */
+        .card-1 { transform: rotate(-1.5deg); }
+        .card-2 { transform: rotate(1deg); }
+        .card-3 { transform: rotate(-1deg); }
+
+        .event-card:hover {
+            transform: rotate(0deg) scale(1.04);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        /* CATEGORIES SECTION CONTAINER */
+.categories-section {
+    width: 100%;
+    max-width: 1000px;
+    padding: 0 20px;
+  box-sizing: border-box;
+    margin-top: 140px;    /* 🧗 Increased this to push it safely below the floating photos */
+    margin-bottom: 20px;
+    display: block;
+    clear: both;          /* 🛡️ Prevents absolute/floated elements from intruding */
+    position: relative;   /* Gives it a clean layout depth layering */
+    z-index: 10;          /* Pops it on top so cards are easily clickable */
+    text-align: left;
+}
+
+/* HORIZONTAL SCROLL WRAPPER */
+.categories-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto; /* Allows swiping/scrolling left to right if cards overflow */
+    padding: 15px 5px;
+    scrollbar-width: none; /* Hides ugly default scrollbars in Firefox */
+}
+
+.categories-container::-webkit-scrollbar {
+    display: none; /* Hides ugly default scrollbars in Chrome/Safari */
+}
+
+/* THE CATEGORY CARD FRAME */
+.category-card {
+    flex: 0 0 180px; /* Prevents the cards from shrinking horizontally */
+    background: #FFFFFF;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 140px;
+    box-sizing: border-box;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    border-bottom: 5px solid transparent; /* Placeholder for custom color bar */
+}
+
+/* CATEGORY ELEMENTS */
+.category-icon {
+    font-size: 2rem;
+}
+
+.category-name {
+    font-size: 1.4rem;
+    margin: 10px 0 0 0;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.category-arrow {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-size: 1.2rem;
+    opacity: 0.5;
+    transition: transform 0.3s;
+}
+
+/* CUSTOM ACCENT COLOR HIGHLIGHTS */
+.cat-tech { border-bottom-color: #1b4332; }       /* Your signature Deep Green */
+.cat-nature { border-bottom-color: #2a9d8f; }    /* Fresh Minty Teal */
+.cat-games { border-bottom-color: #ff914d; }      /* Your signature Pop Orange */
+.cat-sports { border-bottom-color: #e76f51; }     /* Warm Clay Red */
+.cat-arts { border-bottom-color: #b5838d; }       /* Soft Mauve */
+.cat-languages { border-bottom-color: #4a90e2; }  /* Clean Accent Blue */
+
+/* HOVER EFFECT BOUNCE */
+.category-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 22px rgba(0,0,0,0.1);
+}
+
+.category-card:hover .category-arrow {
+    transform: translate(3px, -3px); /* Arrow subtly jumps outward */
+    opacity: 1;
+    color: #ff914d;
+}
