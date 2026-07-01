@@ -1,5 +1,5 @@
 body {
-            background-color: #FBF8F3; /* Warm Soft Sand background */
+            background-color: #FBF8F3; 
             color: #1b4332; 
             font-family: 'Patrick Hand SC', cursive;
             margin: 0;
@@ -12,20 +12,19 @@ body {
             position: relative;
         }
 
-        /* NAVBAR STRUCTURING */
         .navbar {
             width: 100%;
-            background-color: #FFFFFF; /* Pure white isolation container */
-            border-bottom: 1px solid rgba(27, 67, 50, 0.08); /* Soft organic dividing line */
+            background-color: #FFFFFF; 
+            border-bottom: 1px solid rgba(27, 67, 50, 0.08);
             display: flex;
-            justify-content: center; /* Centers the alignment wrapper */
+            justify-content: center;
             align-items: center;
             padding: 15px 0;
             box-sizing: border-box;
             z-index: 10;
         }
 
-        /* Internal alignment wrapper to keep everything neat inside the white navbar */
+       
         .nav-container {
             width: 100%;
             max-width: 1200px;
@@ -43,10 +42,10 @@ body {
             text-decoration: none;
         }
 
-        /* Controls the exact size and scaling of your image logo */
+       
         .logo-img {
-            height: 150px; /* Adjust this number to make your logo bigger or smaller! */
-            width: auto;  /* Ensures your logo proportions stay perfect without stretching */
+            height: 150px; /* Adjust this number to make your logo bigger or smaller*/
+            width: auto;  
             display: block;
         }
 
@@ -74,7 +73,6 @@ body {
             color: #ff914d;
         }
 
-        /* Auth Buttons */
         .auth-buttons {
             display: flex;
             gap: 10px;
@@ -153,7 +151,6 @@ body {
             margin: 0 10px;
         }
 
-        /* LOCATION ZONE */
         .location-wrapper {
             display: flex;
             align-items: center;
@@ -162,7 +159,7 @@ body {
         }
         .location-suggestions {
             position: absolute;
-            top: 110%; /* Positions it directly below the search box */
+            top: 110%;
             left: 0;
             width: 100%;
             background-color: #FFFFFF;
@@ -175,7 +172,7 @@ body {
             text-align: left;
         }
 
-        /* INDIVIDUAL SUGGESTION ITEMS */
+ 
         .suggestion-item {
             padding: 12px 15px;
             font-size: 1.2rem;
@@ -185,8 +182,8 @@ body {
         }
 
         .suggestion-item:hover {
-            background-color: #f4efe9; /* Matches your warm input background */
-            color: #ff914d; /* Highlights text with your accent orange */
+            background-color: #f4efe9; 
+            color: #ff914d;
         }
 
         .location-icon {
@@ -196,7 +193,7 @@ body {
         }
 
         .location-input {
-            padding-left: 8px; /* Snugs it closer to the map pin icon */
+            padding-left: 8px; 
         }
 
         .search-input::placeholder {
@@ -240,10 +237,8 @@ body {
             border-radius: 20px;
         }
 
-       /* THE POLAROID FRAME */
         .polaroid {
             background: #ffffff;
-            /* Increased padding slightly to keep the frame proportional */
             padding: 15px 15px 28px 15px; 
             box-sizing: border-box;
             box-shadow: 0 10px 20px rgba(0,0,0,0.1);
@@ -255,8 +250,8 @@ body {
 
   
         .polaroid img {
-            width: 220px;  /* Bumped up from 160px */
-            height: 220px; /* Bumped up from 160px */
+            width: 220px; 
+            height: 220px; 
             object-fit: cover;
         }
         .polaroid .caption {
@@ -281,14 +276,13 @@ body {
             border-radius:3px;
             opacity:.95;
         }
-        /* Hover Effect */
+      
         .polaroid:hover {
             transform: rotate(0deg) scale(1.1);
             box-shadow: 0 15px 30px rgba(0,0,0,0.2);
             z-index: 20;
         }
 
-        /* Pinning them specifically to the blank spaces on the sides */
         .photo-left-1 {
             left: 3%;
             top: 15%;
@@ -325,9 +319,6 @@ body {
             transform: translateX(-50%) rotate(-6deg);
         }
 
-        
-        
-        /* Hide side polaroids on tiny mobile phones so it doesn't break */
         @media (max-width: 900px) {
             .polaroid {
                 display: none;
@@ -368,7 +359,6 @@ body {
             width: 100%;
         }
 
-        /* Polaroid Cards inside the Grid */
         .event-card {
             background: #ffffff;
             padding: 15px 15px 22px 15px;
@@ -415,7 +405,7 @@ body {
             text-align: center;
         }
 
-        /* Subtle organic rotations for the grid feed cards */
+
         .card-1 { transform: rotate(-1.5deg); }
         .card-2 { transform: rotate(1deg); }
         .card-3 { transform: rotate(-1deg); }
@@ -424,37 +414,36 @@ body {
             transform: rotate(0deg) scale(1.04);
             box-shadow: 0 15px 30px rgba(0,0,0,0.15);
         }
-        /* CATEGORIES SECTION CONTAINER */
+        
 .categories-section {
     width: 100%;
     max-width: 1000px;
     padding: 0 20px;
   box-sizing: border-box;
-    margin-top: 140px;    /* 🧗 Increased this to push it safely below the floating photos */
+    margin-top: 140px;   
     margin-bottom: 20px;
     display: block;
-    clear: both;          /* 🛡️ Prevents absolute/floated elements from intruding */
-    position: relative;   /* Gives it a clean layout depth layering */
-    z-index: 10;          /* Pops it on top so cards are easily clickable */
+    clear: both;          
+    position: relative;   
+    z-index: 10;         
     text-align: left;
 }
 
-/* HORIZONTAL SCROLL WRAPPER */
 .categories-container {
     display: flex;
     gap: 20px;
-    overflow-x: auto; /* Allows swiping/scrolling left to right if cards overflow */
+    overflow-x: auto; 
     padding: 15px 5px;
-    scrollbar-width: none; /* Hides ugly default scrollbars in Firefox */
+    scrollbar-width: none; 
 }
 
 .categories-container::-webkit-scrollbar {
-    display: none; /* Hides ugly default scrollbars in Chrome/Safari */
+    display: none;
 }
 
-/* THE CATEGORY CARD FRAME */
+
 .category-card {
-    flex: 0 0 180px; /* Prevents the cards from shrinking horizontally */
+    flex: 0 0 180px;
     background: #FFFFFF;
     padding: 20px;
     border-radius: 16px;
@@ -467,10 +456,10 @@ body {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
     position: relative;
-    border-bottom: 5px solid transparent; /* Placeholder for custom color bar */
+    border-bottom: 5px solid transparent; 
 }
 
-/* CATEGORY ELEMENTS */
+
 .category-icon {
     font-size: 2rem;
 }
@@ -491,22 +480,22 @@ body {
     transition: transform 0.3s;
 }
 
-/* CUSTOM ACCENT COLOR HIGHLIGHTS */
-.cat-tech { border-bottom-color: #1b4332; }       /* Your signature Deep Green */
-.cat-nature { border-bottom-color: #2a9d8f; }    /* Fresh Minty Teal */
-.cat-games { border-bottom-color: #ff914d; }      /* Your signature Pop Orange */
-.cat-sports { border-bottom-color: #e76f51; }     /* Warm Clay Red */
-.cat-arts { border-bottom-color: #b5838d; }       /* Soft Mauve */
-.cat-languages { border-bottom-color: #4a90e2; }  /* Clean Accent Blue */
 
-/* HOVER EFFECT BOUNCE */
+.cat-tech { border-bottom-color: #1b4332; }       
+.cat-nature { border-bottom-color: #2a9d8f; }   
+.cat-games { border-bottom-color: #ff914d; }  
+.cat-sports { border-bottom-color: #e76f51; }     
+.cat-arts { border-bottom-color: #b5838d; }     
+.cat-languages { border-bottom-color: #4a90e2; }  
+
+
 .category-card:hover {
     transform: translateY(-6px);
     box-shadow: 0 12px 22px rgba(0,0,0,0.1);
 }
 
 .category-card:hover .category-arrow {
-    transform: translate(3px, -3px); /* Arrow subtly jumps outward */
+    transform: translate(3px, -3px);
     opacity: 1;
     color: #ff914d;
 }
